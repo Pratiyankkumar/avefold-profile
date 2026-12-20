@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pratiyank Kumar — software engineer building full-stack products and contributing to open source.">
+  <title>Pratiyank Kumar · Software Engineer</title>
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try { preference = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f1ed;
+      --dots: #ded9d2;
+      --card: #fff;
+      --ink: #20202d;
+      --muted: #62616f;
+      --line: #e6e4e8;
+      --chip: #f7f7fa;
+      --react: #087ea4;
+      --shadow: 0 24px 60px -22px #31263d35, 0 4px 12px #31263d0a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10111b;
+      --dots: #252637;
+      --card: #1c1d2c;
+      --ink: #faf8ff;
+      --muted: #b7b6c9;
+      --line: #373848;
+      --chip: #282939;
+      --react: #60dbfb;
+      --shadow: 0 24px 65px -16px #0009;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(var(--dots) 0.9px, transparent 1px) center / 18px 18px var(--page);
+      color: var(--ink);
+    }
+    main {
+      --pad: clamp(20px, 6vw, 32px);
+      width: min(100%, 456px);
+      min-width: 0;
+      position: relative;
+      background: var(--card);
+      border-radius: 26px;
+      box-shadow: var(--shadow), 0 0 0 1px #8884a01c;
+    }
+    canvas { display: block; image-rendering: pixelated; }
+    #landscape { width: 100%; border-radius: 26px 26px 0 0; }
+    .content { padding: 0 var(--pad) var(--pad); }
+    .portrait-row { display: flex; justify-content: space-between; align-items: end; }
+    #avatar {
+      width: clamp(88px, 24vw, 108px);
+      margin-top: -13%;
+      border: 5px solid var(--card);
+      background: #ffda9e;
+      border-radius: 50%;
+    }
+    .clock {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 7px;
+    }
+    h1 { margin: 18px 0 2px; font-size: clamp(26px, 7vw, 34px); letter-spacing: -.045em; line-height: 1.2; }
+    p { margin: 0; color: var(--muted); font-size: 17px; }
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 26px;
+      gap: 8px;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      background: var(--chip);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .actions { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 24px; }
+    button, a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      width: 48px;
+      min-height: 48px;
+      padding: 0;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .primary { flex: 1; background: var(--ink); color: var(--card); border-color: transparent; font-weight: 600; }
+    #theme {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      min-height: 44px;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid #ffffff4d;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px #24134420;
+    }
+    [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
+    :focus-visible { outline: 3px solid #548afa; outline-offset: 3px; }
+    @media (hover: hover) {
+      button:hover, a:hover { transform: translateY(-2px); box-shadow: 0 4px 10px #15113122; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button, a { transition: transform .16s, box-shadow .16s; }
+    }
+    @media (max-width: 420px) {
+      li { padding: 6px 8px; font-size: 13px; gap: 5px; }
+      ul, .actions { gap: 6px; }
+      .primary { font-size: 14px; gap: 4px; }
+    }
+    #notice {
+      position: absolute;
+      bottom: calc(var(--pad) + 58px);
+      right: var(--pad);
+      color: var(--card);
+      background: var(--ink);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    #notice:empty { padding: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="landscape" width="228" height="87" aria-hidden="true"></canvas>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>
+      </svg>
+      <svg class="sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+    </button>
+    <div class="content">
+      <div class="portrait-row">
+        <canvas id="avatar" width="32" height="32" aria-hidden="true"></canvas>
+        <div class="clock" title="Local time in India">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/>
+          </svg>
+          <span id="time"></span>
+        </div>
+      </div>
+      <h1>Pratiyank Kumar</h1>
+      <p>Software Engineer</p>
+      <ul aria-label="Technical skills">
+        <li>
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none">
+            <rect width="24" height="24" rx="3" fill="#3178c6"/>
+            <path fill="white" d="M4 10h9v2H9.7v9H7.3v-9H4zm17 2.5c-2.8-1.5-4.7-.5-4.2.7.6 1.3 5.1 1.3 5.1 4.7 0 3.5-4.2 4-7.5 2.6V18c2.5 1.8 5.4 1.5 4.9-.2-.5-1.4-5-1.3-5-4.7 0-3 3.5-4.1 6.7-2.8Z"/>
+          </svg>
+          TypeScript
+        </li>
+        <li>
+          <svg width="19" height="19" viewBox="-12 -12 24 24" aria-hidden="true" style="color:var(--react);stroke-width:1.25">
+            <circle r="1.6" fill="currentColor"/><ellipse rx="11" ry="4.3"/>
+            <ellipse rx="11" ry="4.3" transform="rotate(60)"/><ellipse rx="11" ry="4.3" transform="rotate(120)"/>
+          </svg>
+          React
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none">
+            <defs>
+              <path id="snake" fill-rule="evenodd" d="M12 1C7 1 6.5 2 6.5 4.5V6H12v1H4C0 7 0 17 4 17h1.5v-2A4 4 0 0 1 9.5 11H15c2 0 3-1.5 3-3V4.5C18 2 17 1 12 1ZM9 3a1 1 0 1 1 0 2 1 1 0 1 1 0-2Z"/>
+            </defs>
+            <use href="#snake" fill="#3878ab"/>
+            <use href="#snake" fill="#f6c33b" transform="rotate(180 12 12)"/>
+          </svg>
+          Python
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="primary" href="https://pratiyank.site/" target="_blank" rel="noopener noreferrer">
+          View portfolio
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a href="https://github.com/Pratiyankkumar" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none">
+            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.28-5.29-5.73 0-1.27.46-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.3 11.3 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>
+        </a>
+        <button id="copy" type="button" aria-label="Copy portfolio link" title="Copy portfolio link">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m10 13.8.2.2a5 5 0 0 0 7-.1l3-3a5 5 0 0 0-7.1-7.1l-1.8 1.8M14 10.2l-.2-.2a5 5 0 0 0-7 .1l-3 3a5 5 0 0 0 7.1 7.1l1.8-1.8"/>
+          </svg>
+        </button>
+      </div>
+      <span id="notice" role="status"></span>
+    </div>
+  </main>
+  <script>
+    // Each character represents one pixel of the portrait.
+    const portrait = [
+      '          ####    ##',
+      '        ##hhhh####hh##',
+      '      ##hhhhhbbbbbbbbb##',
+      '       #hhbbbbbbbbbbbbbb#',
+      '     ##hhbbbbbbbbbbbbbbbb#',
+      '    #hhbbbbbbbbbbbbbbbbbb#',
+      '    #hbbbbbbbbbbbbbbbbbb#',
+      '     #bbbbbbbbsbbbsbbsbb#',
+      '     #bbbbbbsssbsssssssb#',
+      '     #bbbbb#sssssssssssb#',
+      '     #bbbbb#sfffssfffffs#',
+      '     #bbbb#fffffffffffff#',
+      '      #bbb###############',
+      '      #ssb#f#fffff##ffff#',
+      '      #sff#f#ff#ff##ff#f#',
+      '      #ssf#f#ff#ff##ff#f#',
+      '       ##ssff#####ff####',
+      '        #ssfffffffffsff#',
+      '        #ssffrrfffffff#',
+      '         #ssfffff###ff#',
+      '          #ssffffffff#',
+      '         ##ssssfffff#',
+      '       ##oo#sss#####o#',
+      '      #oyyoo#sssf#oyyo#',
+      '     #oyyyyoo#ff#oyyyyo#',
+      '    #oyyoyyyo####yyoyyyo#',
+      '   #oyyyyoyyyooooyoyyyyyo#',
+      '   #oyyyyyoywyyywoyyyyyyo#',
+      '  #oyyyyyyyywyyywyyyyyyyyo#'
+    ];
+    const colors = { '#':'#211e33', h:'#53425a', b:'#31283d', s:'#c67957', f:'#ffba7d',
+      r:'#ec865d', o:'#c34c31', y:'#ff803c', w:'#fff3c7' };
+    const avatar = document.querySelector('#avatar').getContext('2d');
+    portrait.forEach((row, y) => [...row].forEach((pixel, x) => {
+      if (pixel === ' ') return;
+      avatar.fillStyle = colors[pixel];
+      avatar.fillRect(x, y + 3, 1, 1);
+    }));
+
+    // Reuse the same terrain and tree positions for sunrise and moonlight.
+    function drawScene(night) {
+      const ctx = document.querySelector('#landscape').getContext('2d');
+      let seed = 21;
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      function rect(color, x, y, w = 1, h = 1) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+      const sky = ctx.createLinearGradient(0, 0, 0, 62);
+      sky.addColorStop(0, night ? '#141843' : '#9486de');
+      sky.addColorStop(.55, night ? '#4548a1' : '#ffac98');
+      sky.addColorStop(1, night ? '#ac79ce' : '#ffdc99');
+      rect(sky, 0, 0, 228, 87);
+      const glow = night ? '#faf5e2' : '#fff6bf';
+      for (let y = -12; y <= 12; y++) {
+        const radius = Math.round(Math.sqrt(144 - y*y));
+        rect(glow, 148 - radius, 33 + y, radius*2 + 1);
+      }
+      for (let i = 0; i < 60; i++) {
+        const x = random()*228, y = random()*39;
+        if (night && Math.hypot(x-148, y-33) > 16) {
+          rect('#fff9e5', x, y);
+          if (i % 9 === 0) {
+            rect('#ffffff88', x-1, y, 3);
+            rect('#ffffff88', x, y-1, 1, 3);
+          }
+        }
+      }
+      for (const [x,y] of [[-6,18],[26,22],[91,32],[167,23],[198,32],[63,11]]) {
+        const cloud = night ? '#605da0' : '#ffd0af';
+        rect(cloud,x,y,34,2);
+        rect(cloud,x+7,y-2,21,2);
+        rect(cloud,x+11,y-4,10,2);
+        rect(cloud,x+38,y+1,6);
+      }
+      function ridge(points, color, roughness) {
+        let section = 1;
+        for (let x = 0; x < 228; x++) {
+          if (x > points[section][0]) section++;
+          const [a,b] = points[section-1], [c,d] = points[section];
+          const y = b + (d-b)*(x-a)/(c-a) + random()*roughness;
+          rect(color, x, y, 1, 87);
+        }
+      }
+      ridge([[0,37],[22,44],[56,20],[79,37],[91,31],[119,49],[133,42],[153,51],[182,31],[200,40],[228,26]],
+        night ? '#575497' : '#d67d88', 2);
+      ridge([[0,29],[30,44],[49,37],[86,55],[105,48],[135,60],[159,53],[173,47],[185,51],[228,32]],
+        night ? '#343b80' : '#925d8d', 2);
+      ridge([[0,42],[21,48],[46,46],[82,59],[123,63],[168,59],[204,46],[228,43]],
+        night ? '#23275e' : '#594777', 3);
+      const water = ctx.createLinearGradient(0,64,0,87);
+      water.addColorStop(0, night ? '#8a83de' : '#ffc29b');
+      water.addColorStop(1, night ? '#424b9e' : '#9877b1');
+      rect(water,0,64,228,23);
+      for (let i = 0; i < 120; i++) {
+        rect('#ffffff44', random()*228, 64+random()*23, random()*10);
+      }
+      for (let y = 64; y < 87; y += 2) {
+        rect(glow, 143+random()*6, y, 5+random()*8);
+      }
+      const forest = night ? '#121733' : '#302952';
+      function pine(x, base, height) {
+        rect(forest, x, base-height, 1, height);
+        for (let i = 1; i < height*.88; i++) {
+          const width = Math.floor(i*.24 * (.65+(i%5)*.1));
+          rect(forest, x-width, base-height+i, width*2+1);
+        }
+      }
+      for (let i = 0; i < 72; i++) {
+        const x = random()*100;
+        pine(x, 63+x*.12, (105-x)*(.08+random()*.2));
+        pine(228-x*.58, 64+x*.17, (100-x)*(.05+random()*.2));
+      }
+      ridge([[0,59],[56,67],[107,73],[125,76],[144,91],[165,81],[190,71],[228,60]],forest,1);
+      for (const [x,y,h] of [[6,75,54],[22,76,41],[34,78,46],[91,77,19],[102,77,14],[187,78,20],[205,74,38],[220,72,49]]) pine(x,y,h);
+    }
+
+    const themeButton = document.querySelector('#theme');
+    function updateTheme() {
+      const dark = preference ? preference === 'dark' : systemTheme.matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.title = `Switch to ${dark ? 'light' : 'dark'} mode`;
+      drawScene(dark);
+    }
+    themeButton.addEventListener('click', () => {
+      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', preference); } catch {}
+      updateTheme();
+    });
+    systemTheme.addEventListener('change', updateTheme);
+    updateTheme();
+
+    const clock = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit'
+    });
+    function showTime() {
+      document.querySelector('#time').textContent = `${clock.format(new Date())} IST`;
+    }
+    showTime();
+    setInterval(showTime, 1000);
+
+    const notice = document.querySelector('#notice');
+    let dismiss;
+    document.querySelector('#copy').addEventListener('click', async () => {
+      const link = document.querySelector('.primary').href;
+      clearTimeout(dismiss);
+      notice.textContent = '';
+      try {
+        await navigator.clipboard.writeText(link);
+        notice.textContent = 'Portfolio link copied!';
+        dismiss = setTimeout(() => { notice.textContent = ''; }, 2200);
+      } catch {
+        window.prompt('Copy this portfolio link:', link);
+      }
+    });
+  </script>
+</body>
+</html>
